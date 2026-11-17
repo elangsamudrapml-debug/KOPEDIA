@@ -1,0 +1,355 @@
+
+/* 1. WARNA UTAMA */
+:root {
+    --hijau: #1e4d2b;
+    --cream: #f6efe0;
+    --cream2: #ece1c8;
+    --coklat: #6b4226;
+    --coklat2: #3e2614;
+}
+
+/* 2. PENGATURAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--coklat2);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 3. NAVBAR DAN MENU */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+    background: var(--hijau);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: none;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+}
+
+.menu a {
+    color: #fff;
+    font-size: .95rem;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: .25s;
+}
+
+.menu a:hover,
+.menu a.active {
+    border-color: #fff;
+}
+
+.nav-space {
+    width: 110px;
+}
+
+/* 4. HERO DAN VIDEO UTAMA */
+.hero {
+    position: relative;
+    height: calc(100vh - 64px);
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: #2b1d12 url(foto/kebun.jpg) center/cover;
+}
+
+.hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+}
+
+.hero-text {
+    position: relative;
+    color: #fff;
+    max-width: 760px;
+    padding: 0 20px;
+}
+
+.hero-text h1 {
+    font-size: clamp(2rem,5vw,3.4rem);
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* 5. TOMBOL */
+.btn {
+    display: inline-block;
+    background: var(--coklat);
+    color: #fff;
+    padding: 14px 34px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.btn:hover {
+    background: #fff;
+    color: var(--coklat);
+}
+
+/* 6. SECTION DAN LATAR BELAKANG */
+.section {
+    padding: 80px 8%;
+}
+
+.section.alt {
+    background: var(--cream2);
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--hijau);
+    margin-bottom: 16px;
+}
+
+h2.center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 7. PENGENALAN KOPI */
+.intro {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.intro .text,
+.intro img {
+    flex: 1;
+}
+
+.intro p {
+    margin-bottom: 12px;
+}
+
+/* 8. PENGATURAN GAMBAR */
+img {
+    background: #c9b48d;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.intro img {
+    height: 340px;
+    width: 100%;
+}
+
+/* 9. KARTU JENIS-JENIS KOPI */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(62,38,20,.12);
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    border-radius: 0;
+}
+
+.card h3 {
+    color: var(--coklat);
+    padding: 14px 16px 4px;
+}
+
+.card p {
+    padding: 0 16px 18px;
+    font-size: .92rem;
+}
+
+/* 10. TAHAPAN PROSES KOPI */
+.steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 24px;
+}
+
+.steps li {
+    background: #fff;
+    border-radius: 14px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(62,38,20,.12);
+}
+
+.steps span {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--hijau);
+    color: #fff;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.steps h3 {
+    color: var(--coklat);
+    margin-bottom: 6px;
+}
+
+/* 11. GALERI FOTO */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 16px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 220px;
+}
+
+/* 12. JUDUL HALAMAN */
+.page-head {
+    background: var(--hijau);
+    color: #fff;
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.page-head h1 {
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+/* 13. TOMBOL HALAMAN */
+.cta {
+    text-align: center;
+    margin-top: 36px;
+}
+
+/* 14. FOOTER */
+footer {
+    background: var(--hijau);
+    color: #fff;
+    text-align: center;
+    padding: 24px;
+}
+
+/* 15. TOMBOL MUSIK */
+.music-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 200;
+    border: 0;
+    cursor: pointer;
+    background: var(--coklat);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+
+.music-btn.on {
+    background: var(--hijau);
+}
+
+/* 16. TAMPILAN HP */
+@media(max-width:760px) {
+    .nav-space {
+        display: none;
+    }
+
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    .menu {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    .intro {
+        flex-direction: column;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
