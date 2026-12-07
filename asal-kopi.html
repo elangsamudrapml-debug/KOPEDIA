@@ -1,20 +1,132 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asal Kopi - KOPEDIA</title><link rel="stylesheet" href="css/style.css"></head>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="KOPEDIA - mengenal jenis, asal, dan proses pengolahan kopi Indonesia.">
+    <title>Asal Kopi Nusantara - KOPEDIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
 <body>
+
+<!-- NAVBAR -->
 <nav class="navbar">
-  <a href="index.html" class="logo"><img src="gambar/gambar 6.avif" alt="Logo KOPEDIA">KOPEDIA</a>
-  <ul class="menu">
-    <li><a href="index.html">Beranda</a></li>
-    <li><a href="jenis-kopi.html">Jenis Kopi</a></li>
-    <li><a href="asal-kopi.html" class="active">Asal Kopi</a></li>
-    <li><a href="proses-kopi.html">Proses Kopi</a></li>
-  </ul>
-  <span class="nav-space"></span>
+    <a href="index.html" class="logo">
+        <img src="gambar/gambar 6.avif" alt="Logo KOPEDIA">
+        KOPEDIA
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <ul class="menu" id="menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jenis-kopi.html">Jenis Kopi</a></li>
+            <li><a href="asal-kopi.html" class="active" aria-current="page">Asal Kopi</a></li>
+            <li><a href="proses-kopi.html">Proses Kopi</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+    </ul>
 </nav>
-<header class="page-head"><h1>ASAL KOPI</h1><p>Daerah penghasil kopi terkenal di Indonesia.</p></header><section class="section"><div class="cards"><article class="card"><img src="gambar/perkebunan.jpg" alt="Gayo, Aceh"><h3>Gayo, Aceh</h3><p>Body tebal, keasaman rendah, aroma rempah.</p></article><article class="card"><img src="gambar/perkebunan.jpg" alt="Toraja, Sulawesi"><h3>Toraja, Sulawesi</h3><p>Rasa kompleks dengan sentuhan cokelat dan rempah.</p></article><article class="card"><img src="gambar/perkebunan.jpg" alt="Kintamani, Bali"><h3>Kintamani, Bali</h3><p>Segar dengan nuansa jeruk dan buah.</p></article><article class="card"><img src="gambar/perkebunan.jpg" alt="Flores Bajawa, NTT"><h3>Flores Bajawa, NTT</h3><p>Aroma manis, body sedang, aftertaste cokelat.</p></article></div></section>
-<footer>&copy; 2026 KOPEDIA - Kenali Dunia Kopi Lebih Dekat</footer>
+
+<header class="page-head head-asal">
+    <span class="eyebrow">Asal Kopi</span>
+    <h1>Asal Kopi Nusantara</h1>
+    <p>Daerah penghasil kopi terkenal di Indonesia.</p>
+</header>
+
+<section class="section">
+    <h2 class="center">8 Kopi Khas Nusantara</h2>
+    <p class="sub-judul">Setiap daerah punya karakter rasa yang dibentuk oleh tanah, ketinggian, dan cara pengolahannya.</p>
+    <div class="cards">
+        <article class="card">
+            <a class="foto" href="https://id.wikipedia.org/wiki/Kopi_gayo" target="_blank" rel="noopener"><img src="gambar/gayo aceh.jpg" alt="Gayo, Aceh" loading="lazy"></a>
+            <div class="isi">
+                <h3>Gayo, Aceh</h3>
+                <p>Body tebal, keasaman rendah, aroma rempah.</p>
+                <a class="sumber" href="https://id.wikipedia.org/wiki/Kopi_gayo" target="_blank" rel="noopener">📰 Sumber: Wikipedia</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://www.nescafe.com/id/id/id-id/budaya-kopi/pengetahuan/mengenal-kopi-toraja" target="_blank" rel="noopener"><img src="gambar/kopi toraja sulawesi.avif" alt="Toraja, Sulawesi Selatan" loading="lazy"></a>
+            <div class="isi">
+                <h3>Toraja, Sulawesi Selatan</h3>
+                <p>Rasa kompleks dengan sentuhan cokelat dan rempah.</p>
+                <a class="sumber" href="https://www.nescafe.com/id/id/id-id/budaya-kopi/pengetahuan/mengenal-kopi-toraja" target="_blank" rel="noopener">📰 Sumber: Nescafe Indonesia</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://unakaffe.com/id/blog/kopi-kintamani-bali" target="_blank" rel="noopener"><img src="gambar/kintami bali.webp" alt="Kintamani, Bali" loading="lazy"></a>
+            <div class="isi">
+                <h3>Kintamani, Bali</h3>
+                <p>Segar dengan nuansa jeruk dan buah.</p>
+                <a class="sumber" href="https://unakaffe.com/id/blog/kopi-kintamani-bali" target="_blank" rel="noopener">📰 Sumber: Una Kaffe</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://mawatu.co.id/blog/kopi-bajawa" target="_blank" rel="noopener"><img src="gambar/flores ntt.webp" alt="Flores Bajawa, NTT" loading="lazy"></a>
+            <div class="isi">
+                <h3>Flores Bajawa, NTT</h3>
+                <p>Aroma manis, body sedang, aftertaste cokelat.</p>
+                <a class="sumber" href="https://mawatu.co.id/blog/kopi-bajawa" target="_blank" rel="noopener">📰 Sumber: Mawatu</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://coffeeland.co.id/mengenal-kopi-arabika-mandheling-asal-sumatera/" target="_blank" rel="noopener"><img src="gambar/mandheling sumatra.jpeg" alt="Mandailing, Sumatera Utara" loading="lazy"></a>
+            <div class="isi">
+                <h3>Mandailing, Sumatera Utara</h3>
+                <p>Body penuh, earthy, keasaman rendah.</p>
+                <a class="sumber" href="https://coffeeland.co.id/mengenal-kopi-arabika-mandheling-asal-sumatera/" target="_blank" rel="noopener">📰 Sumber: Coffeeland</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://jateng.viva.co.id/nasional/4037-java-preanger-kopi-legendaris-dari-tanah-jawa-yang-pernah-mengguncang-dunia" target="_blank" rel="noopener"><img src="gambar/preanger jawa barat.webp" alt="Java Preanger, Jawa Barat" loading="lazy"></a>
+            <div class="isi">
+                <h3>Java Preanger, Jawa Barat</h3>
+                <p>Rasa seimbang, aroma floral, manis lembut.</p>
+                <a class="sumber" href="https://jateng.viva.co.id/nasional/4037-java-preanger-kopi-legendaris-dari-tanah-jawa-yang-pernah-mengguncang-dunia" target="_blank" rel="noopener">📰 Sumber: Viva Jateng</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://www.detik.com/jatim/kuliner/d-6346612/mengenal-kopi-ijen-yang-punya-cita-rasa-kacang-kacangan-dan-cokelat" target="_blank" rel="noopener"><img src="gambar/ijeng jawa timur.jpeg" alt="Ijen, Jawa Timur" loading="lazy"></a>
+            <div class="isi">
+                <h3>Ijen, Jawa Timur</h3>
+                <p>Keasaman cerah, aroma bunga, aftertaste bersih.</p>
+                <a class="sumber" href="https://www.detik.com/jatim/kuliner/d-6346612/mengenal-kopi-ijen-yang-punya-cita-rasa-kacang-kacangan-dan-cokelat" target="_blank" rel="noopener">📰 Sumber: Detik Jatim</a>
+            </div>
+        </article>
+        <article class="card">
+            <a class="foto" href="https://specialtycoffee.id/id/articles/papua-wamena-coffee/" target="_blank" rel="noopener"><img src="gambar/wamena papua.webp" alt="Wamena, Papua" loading="lazy"></a>
+            <div class="isi">
+                <h3>Wamena, Papua</h3>
+                <p>Rasa bersih dan manis, body ringan sampai sedang.</p>
+                <a class="sumber" href="https://specialtycoffee.id/id/articles/papua-wamena-coffee/" target="_blank" rel="noopener">📰 Sumber: Specialty Coffee ID</a>
+            </div>
+        </article>
+    </div>
+    <p class="cta"><a href="index.html" class="btn">Kembali ke Beranda</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-isi">
+        <div>
+            <a href="index.html" class="logo">KOPEDIA</a>
+            <p>Kenali dunia kopi lebih dekat: dari jenis, asal daerah, hingga proses sampai ke cangkir.</p>
+        </div>
+        <ul class="footer-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jenis-kopi.html">Jenis Kopi</a></li>
+            <li><a href="asal-kopi.html">Asal Kopi</a></li>
+            <li><a href="proses-kopi.html">Proses Kopi</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </div>
+    <div class="footer-hak">&copy; 2026 KOPEDIA - Kenali Dunia Kopi Lebih Dekat</div>
+</footer>
+
+<!-- TOMBOL MUSIK -->
 <button id="musicBtn" class="music-btn">🔇 Musik: OFF</button>
-<audio id="bgm" src="mp3/background.mp3" loop preload="none"></audio>
+<audio id="bgm" src="mp3/mp3 1.mp3" loop preload="none"></audio>
+
+<!-- JAVASCRIPT -->
 <script src="js/script.js"></script>
-</body></html>
+</body>
+</html>

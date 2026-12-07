@@ -1,355 +1,299 @@
+/* =========================================================
+   KOPEDIA - Stylesheet
+   Daftar isi:
+   1. Warna & variabel      8. Kartu (jenis & asal)
+   2. Dasar                 9. Tahapan proses
+   3. Navbar               10. Video
+   4. Hero                 11. Form kontak
+   5. Tombol               12. Footer
+   6. Section & judul      13. Tombol musik
+   7. Pengenalan           14. Responsif
+   ========================================================= */
 
-/* 1. WARNA UTAMA */
+/* 1. WARNA & VARIABEL */
 :root {
     --hijau: #1e4d2b;
-    --cream: #f6efe0;
-    --cream2: #ece1c8;
+    --hijau-tua: #153a20;
+    --cream: #f8f3e8;
+    --cream2: #efe5cf;
     --coklat: #6b4226;
     --coklat2: #3e2614;
+    --garis: #e3d6b9;
+    --putih: #ffffff;
+    --error: #b3261e;
+    --sukses: #1e6b3a;
+
+    --radius: 16px;
+    --bayang: 0 2px 6px rgba(62,38,20,.06), 0 10px 28px rgba(62,38,20,.10);
+    --bayang-hover: 0 4px 10px rgba(62,38,20,.08), 0 18px 40px rgba(62,38,20,.18);
+    --lebar: 1160px;
 }
 
-/* 2. PENGATURAN DASAR */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 64px;
-}
-
+/* 2. DASAR */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
     background: var(--cream);
     color: var(--coklat2);
-    line-height: 1.6;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.25; }
+a { text-decoration: none; color: inherit; }
+img { background: #d9c9a3; object-fit: cover; display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid #d89b3c; outline-offset: 3px; border-radius: 6px; }
 
-a {
-    text-decoration: none;
-}
+.wrap { max-width: var(--lebar); margin: 0 auto; }
 
-/* 3. NAVBAR DAN MENU */
+/* 3. NAVBAR */
 .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    height: 64px;
-    background: var(--hijau);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5%;
-    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    position: sticky; top: 0; z-index: 100; height: 68px;
+    background: rgba(30,77,43,.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 max(5%, calc((100% - var(--lebar)) / 2));
+    box-shadow: 0 2px 14px rgba(0,0,0,.2);
 }
-
 .logo {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: 3px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    color: #fff; font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.45rem; font-weight: 700; letter-spacing: 3px;
+    display: flex; align-items: center; gap: 12px;
 }
+.logo img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 3px; object-fit: contain; }
 
-.logo img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: none;
-}
-
-.menu {
-    list-style: none;
-    display: flex;
-    gap: 36px;
-}
-
+.menu { list-style: none; display: flex; gap: 6px; }
 .menu a {
-    color: #fff;
-    font-size: .95rem;
-    padding: 6px 2px;
-    border-bottom: 2px solid transparent;
-    transition: .25s;
+    color: rgba(255,255,255,.85); font-size: .93rem; font-weight: 500;
+    padding: 9px 16px; border-radius: 30px; transition: .25s; display: block;
+}
+.menu a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.menu a.active { background: #fff; color: var(--hijau); font-weight: 600; }
+
+.nav-toggle {
+    display: none; background: none; border: 0; cursor: pointer;
+    width: 42px; height: 42px; border-radius: 10px; color: #fff; font-size: 1.6rem;
 }
 
-.menu a:hover,
-.menu a.active {
-    border-color: #fff;
-}
-
-.nav-space {
-    width: 110px;
-}
-
-/* 4. HERO DAN VIDEO UTAMA */
+/* 4. HERO & HEADER HALAMAN */
 .hero {
-    position: relative;
-    height: calc(100vh - 64px);
-    min-height: 460px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    overflow: hidden;
-    background: #2b1d12 url(foto/kebun.jpg) center/cover;
+    position: relative; height: calc(100vh - 68px); min-height: 500px; max-height: 760px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    background: #2b1d12 url("../gambar/gambar 5.jpg") center/cover;
 }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,6,.55), rgba(20,12,6,.75)); }
+.hero-text { position: relative; color: #fff; max-width: 780px; padding: 0 24px; }
+.eyebrow {
+    display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: #f1d9a8; margin-bottom: 14px;
+}
+.hero-text h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); margin-bottom: 18px; }
+.hero-text p { font-size: 1.1rem; margin-bottom: 32px; color: rgba(255,255,255,.9); }
 
-.hero video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.page-head {
+    position: relative; color: #fff; text-align: center;
+    padding: 84px 8% 76px; overflow: hidden;
+    background: var(--hijau) center/cover no-repeat;
 }
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.55);
-}
-
-.hero-text {
-    position: relative;
-    color: #fff;
-    max-width: 760px;
-    padding: 0 20px;
-}
-
-.hero-text h1 {
-    font-size: clamp(2rem,5vw,3.4rem);
-    letter-spacing: 2px;
-    margin-bottom: 18px;
-}
-
-.hero-text p {
-    font-size: 1.1rem;
-    margin-bottom: 30px;
-}
+.page-head::before { content: ""; position: absolute; inset: 0; background: rgba(21,58,32,.82); }
+.page-head > * { position: relative; }
+.page-head h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); margin-bottom: 10px; }
+.page-head p { max-width: 620px; margin: 0 auto; color: rgba(255,255,255,.88); }
+.head-asal { background-image: url("../gambar/gambar 7.jpeg"); background-position: center 35%; }
+.head-proses { background-image: url("../gambar/gambar 8.jpg"); }
+.head-jenis { background-image: url("../gambar/gambar 5.jpg"); background-position: center 30%; }
+.head-kontak { background-image: url("../gambar/gambar 7.jpeg"); background-position: center 60%; }
 
 /* 5. TOMBOL */
 .btn {
-    display: inline-block;
-    background: var(--coklat);
-    color: #fff;
-    padding: 14px 34px;
-    border-radius: 30px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    transition: .25s;
+    display: inline-block; background: var(--coklat); color: #fff;
+    padding: 14px 32px; border-radius: 40px; border: 0; cursor: pointer;
+    font: 600 .95rem 'Inter', 'Segoe UI', sans-serif; letter-spacing: .6px;
+    transition: .25s; box-shadow: 0 6px 16px rgba(107,66,38,.3);
 }
+.btn:hover { background: var(--coklat2); transform: translateY(-2px); }
+.btn-terang { background: #fff; color: var(--coklat); box-shadow: none; }
+.btn-terang:hover { background: var(--cream2); color: var(--coklat2); }
 
-.btn:hover {
-    background: #fff;
-    color: var(--coklat);
+/* 6. SECTION & JUDUL */
+.section { padding: 84px 5%; }
+.section > .wrap, .section > .cards, .section > .steps { max-width: var(--lebar); margin-left: auto; margin-right: auto; }
+.section.alt { background: var(--cream2); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--hijau); margin-bottom: 16px; }
+h2.center { text-align: center; }
+.sub-judul { text-align: center; max-width: 600px; margin: 0 auto 44px; color: #6e5645; }
+h2.center::after {
+    content: ""; display: block; width: 56px; height: 3px; border-radius: 3px;
+    background: var(--coklat); margin: 14px auto 0;
 }
+h2.center + .sub-judul { margin-top: 16px; }
 
-/* 6. SECTION DAN LATAR BELAKANG */
-.section {
-    padding: 80px 8%;
-}
+/* 7. PENGENALAN */
+.intro { display: flex; gap: 64px; align-items: center; max-width: var(--lebar); margin: 0 auto; }
+.intro .text, .intro .intro-foto { flex: 1; }
+.intro p { margin-bottom: 14px; }
+.intro .tagline { font-weight: 700; letter-spacing: 1px; color: var(--coklat); font-size: .9rem; margin-top: 22px; }
+.intro .intro-foto img { height: 380px; width: 100%; border-radius: 22px; box-shadow: var(--bayang-hover); }
 
-.section.alt {
-    background: var(--cream2);
-}
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: var(--lebar); margin: 56px auto 0; }
+.stat { background: var(--putih); border-radius: var(--radius); padding: 24px 16px; text-align: center; box-shadow: var(--bayang); }
+.stat strong { display: block; font: 700 2rem 'Playfair Display', Georgia, serif; color: var(--hijau); }
+.stat span { font-size: .88rem; color: #6e5645; }
 
-h2 {
-    font-size: 2rem;
-    color: var(--hijau);
-    margin-bottom: 16px;
-}
-
-h2.center {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-/* 7. PENGENALAN KOPI */
-.intro {
-    display: flex;
-    gap: 50px;
-    align-items: center;
-}
-
-.intro .text,
-.intro img {
-    flex: 1;
-}
-
-.intro p {
-    margin-bottom: 12px;
-}
-
-/* 8. PENGATURAN GAMBAR */
-img {
-    background: #c9b48d;
-    border-radius: 12px;
-    object-fit: cover;
-}
-
-.intro img {
-    height: 340px;
-    width: 100%;
-}
-
-/* 9. KARTU JENIS-JENIS KOPI */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
+/* 8. KARTU (jenis & asal kopi) */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px; }
 .card {
-    background: #fff;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 4px 14px rgba(62,38,20,.12);
-    transition: .25s;
+    background: var(--putih); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--bayang); transition: .3s;
+    display: flex; flex-direction: column;
 }
-
-.card:hover {
-    transform: translateY(-6px);
+.card:hover { transform: translateY(-6px); box-shadow: var(--bayang-hover); }
+.card .foto { overflow: hidden; }
+.card img { width: 100%; height: 190px; border-radius: 0; transition: transform .5s; }
+.card:hover img { transform: scale(1.06); }
+.card .isi { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { color: var(--coklat); font-size: 1.15rem; margin-bottom: 6px; }
+.card p { font-size: .93rem; color: #5a4636; flex: 1; }
+.sumber {
+    display: inline-block; margin-top: 14px; font-size: .8rem; font-weight: 600;
+    color: var(--hijau); border-top: 1px solid var(--garis); padding-top: 12px;
 }
+.sumber:hover { text-decoration: underline; }
 
-.card img {
-    width: 100%;
-    height: 170px;
-    border-radius: 0;
-}
-
-.card h3 {
-    color: var(--coklat);
-    padding: 14px 16px 4px;
-}
-
-.card p {
-    padding: 0 16px 18px;
-    font-size: .92rem;
-}
-
-/* 10. TAHAPAN PROSES KOPI */
-.steps {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-    gap: 24px;
-}
-
+/* 9. TAHAPAN PROSES */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; counter-reset: langkah; }
 .steps li {
-    background: #fff;
-    border-radius: 14px;
-    padding: 26px 20px;
-    text-align: center;
-    box-shadow: 0 4px 14px rgba(62,38,20,.12);
+    background: var(--putih); border-radius: var(--radius); padding: 32px 24px 26px;
+    text-align: center; box-shadow: var(--bayang); transition: .3s;
 }
-
+.steps li:hover { transform: translateY(-5px); box-shadow: var(--bayang-hover); }
 .steps span {
-    display: inline-flex;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--hijau);
-    color: #fff;
-    font-weight: 700;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 10px;
+    display: inline-flex; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--hijau); color: #fff; font: 700 1.2rem 'Playfair Display', Georgia, serif;
+    align-items: center; justify-content: center; margin-bottom: 14px;
+    box-shadow: 0 0 0 6px rgba(30,77,43,.12);
 }
+.steps h3 { color: var(--coklat); margin-bottom: 8px; font-size: 1.1rem; }
+.steps p { font-size: .93rem; color: #5a4636; }
 
-.steps h3 {
-    color: var(--coklat);
-    margin-bottom: 6px;
+/* 10. VIDEO */
+.video-box { max-width: 900px; margin: 0 auto; }
+.video-box video { width: 100%; border-radius: 20px; background: #000; box-shadow: var(--bayang-hover); }
+.video-box p { margin-top: 14px; text-align: center; font-size: .9rem; color: #6e5645; }
+
+.cta { text-align: center; margin-top: 48px; }
+
+/* 11. FORM KONTAK */
+.kontak { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; max-width: var(--lebar); margin: 0 auto; align-items: start; }
+.info-kontak h2 { margin-bottom: 12px; }
+.info-kontak > p { margin-bottom: 24px; color: #5a4636; }
+.info-list { list-style: none; display: grid; gap: 14px; }
+.info-list li {
+    display: flex; gap: 14px; align-items: center; background: var(--putih);
+    padding: 14px 16px; border-radius: 14px; box-shadow: var(--bayang);
 }
-
-/* 11. GALERI FOTO */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 16px;
+.info-list .ikon {
+    flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--cream2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
 }
+.info-list small { display: block; color: #7a6552; font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-list b { font-weight: 600; }
 
-.gallery img {
-    width: 100%;
-    height: 220px;
+.form-card { background: var(--putih); border-radius: 22px; padding: 38px; box-shadow: var(--bayang-hover); }
+.form-card h3 { font-size: 1.4rem; color: var(--hijau); margin-bottom: 4px; }
+.form-card > p { color: #6e5645; font-size: .92rem; margin-bottom: 26px; }
+
+.baris { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field { margin-bottom: 20px; }
+.field label, .field legend { display: block; font-size: .87rem; font-weight: 600; margin-bottom: 7px; color: var(--coklat2); }
+.field .wajib { color: var(--error); }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea {
+    width: 100%; font: inherit; font-size: .96rem; color: var(--coklat2);
+    background: #fdfaf3; border: 1.5px solid var(--garis); border-radius: 12px;
+    padding: 12px 14px; transition: border-color .2s, box-shadow .2s, background .2s;
 }
-
-/* 12. JUDUL HALAMAN */
-.page-head {
-    background: var(--hijau);
-    color: #fff;
-    text-align: center;
-    padding: 60px 8%;
+.field textarea { resize: vertical; min-height: 130px; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: #cdb98a; }
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; background: #fff; border-color: var(--hijau); box-shadow: 0 0 0 4px rgba(30,77,43,.14);
 }
+.field.salah input, .field.salah select, .field.salah textarea { border-color: var(--error); background: #fff7f6; }
+.pesan-error { display: none; color: var(--error); font-size: .8rem; margin-top: 6px; }
+.field.salah .pesan-error { display: block; }
+.hitung { text-align: right; font-size: .78rem; color: #8a7560; margin-top: 4px; }
 
-.page-head h1 {
-    letter-spacing: 2px;
-    margin-bottom: 8px;
+fieldset.field { border: 0; }
+.pilihan { display: flex; flex-wrap: wrap; gap: 10px; }
+.pilihan label {
+    position: relative; margin: 0; cursor: pointer; font-weight: 500; font-size: .9rem;
 }
-
-/* 13. TOMBOL HALAMAN */
-.cta {
-    text-align: center;
-    margin-top: 36px;
+.pilihan input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.pilihan span {
+    display: block; padding: 9px 18px; border-radius: 30px; border: 1.5px solid var(--garis);
+    background: #fdfaf3; transition: .2s;
 }
+.pilihan label:hover span { border-color: var(--hijau); }
+.pilihan input:checked + span { background: var(--hijau); border-color: var(--hijau); color: #fff; }
+.pilihan input:focus-visible + span { outline: 3px solid #d89b3c; outline-offset: 2px; }
 
-/* 14. FOOTER */
-footer {
-    background: var(--hijau);
-    color: #fff;
-    text-align: center;
-    padding: 24px;
+.field label.setuju { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; font-weight: 400; cursor: pointer; margin-bottom: 0; }
+.setuju input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--hijau); flex: none; }
+
+.form-card .btn { width: 100%; padding: 15px; font-size: 1rem; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+.notif {
+    display: none; margin-top: 20px; padding: 16px 18px; border-radius: 12px;
+    background: #e8f4ec; color: var(--sukses); border: 1px solid #bfdcc8; font-weight: 500;
 }
+.notif.tampil { display: block; animation: muncul .4s ease; }
+@keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* 15. TOMBOL MUSIK */
+/* 12. FOOTER */
+footer { background: var(--hijau-tua); color: rgba(255,255,255,.85); padding: 44px 5% 28px; }
+.footer-isi { max-width: var(--lebar); margin: 0 auto; display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer-isi .logo { margin-bottom: 10px; font-size: 1.25rem; }
+.footer-isi p { font-size: .9rem; max-width: 320px; opacity: .8; }
+.footer-menu { list-style: none; display: grid; gap: 8px; font-size: .92rem; }
+.footer-menu a:hover { color: #f1d9a8; }
+.footer-hak { max-width: var(--lebar); margin: 30px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); text-align: center; font-size: .82rem; opacity: .7; }
+
+/* 13. TOMBOL MUSIK */
 .music-btn {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 200;
-    border: 0;
-    cursor: pointer;
-    background: var(--coklat);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 30px;
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    position: fixed; right: 20px; bottom: 20px; z-index: 200;
+    border: 0; cursor: pointer; background: var(--coklat); color: #fff;
+    padding: 12px 20px; border-radius: 40px; font: 600 .85rem 'Inter', sans-serif;
+    box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: .25s;
 }
+.music-btn:hover { transform: translateY(-2px); }
+.music-btn.on { background: var(--hijau); }
 
-.music-btn.on {
-    background: var(--hijau);
+/* 14. RESPONSIF */
+@media (max-width: 900px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .kontak { grid-template-columns: 1fr; }
+    .intro { gap: 36px; }
 }
-
-/* 16. TAMPILAN HP */
-@media(max-width:760px) {
-    .nav-space {
+@media (max-width: 760px) {
+    .nav-toggle { display: block; }
+    .menu {
+        position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--hijau); padding: 8px 5% 16px; box-shadow: 0 12px 20px rgba(0,0,0,.2);
         display: none;
     }
-
-    .navbar {
-        flex-direction: column;
-        height: auto;
-        padding: 10px;
-    }
-
-    .menu {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    html {
-        scroll-padding-top: 100px;
-    }
-
-    .intro {
-        flex-direction: column;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
+    .menu.buka { display: flex; }
+    .menu a { padding: 13px 16px; border-radius: 10px; }
+    .intro { flex-direction: column; }
+    .intro .intro-foto img { height: 260px; }
+    .section { padding: 56px 5%; }
+    .stats, .steps { grid-template-columns: 1fr; }
+    .baris { grid-template-columns: 1fr; gap: 0; }
+    .form-card { padding: 26px 20px; }
+    .footer-isi { flex-direction: column; }
+    .music-btn { right: 12px; bottom: 12px; padding: 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

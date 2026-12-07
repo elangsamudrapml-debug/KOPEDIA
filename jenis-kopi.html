@@ -1,116 +1,100 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="KOPEDIA - mengenal jenis, asal, dan proses pengolahan kopi Indonesia.">
     <title>Jenis Kopi - KOPEDIA</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- 1. NAVBAR / MENU NAVIGASI -->
-    <nav class="navbar">
-
-        <a href="index.html" class="logo">
-            <img src="gambar/gambar 6.avif" alt="Logo KOPEDIA">
-            KOPEDIA
-        </a>
-
-        <ul class="menu">
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="gambar/gambar 6.avif" alt="Logo KOPEDIA">
+        KOPEDIA
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <ul class="menu" id="menu">
             <li><a href="index.html">Beranda</a></li>
-            <li><a href="jenis-kopi.html" class="active">Jenis Kopi</a></li>
+            <li><a href="jenis-kopi.html" class="active" aria-current="page">Jenis Kopi</a></li>
             <li><a href="asal-kopi.html">Asal Kopi</a></li>
             <li><a href="proses-kopi.html">Proses Kopi</a></li>
-        </ul>
+            <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+</nav>
 
-        <div class="nav-space"></div>
+<header class="page-head head-jenis">
+    <span class="eyebrow">Jenis Kopi</span>
+    <h1>Jenis-Jenis Kopi yang Mendunia</h1>
+    <p>Mengenal berbagai jenis biji kopi yang memiliki karakteristik dan cita rasa berbeda.</p>
+</header>
 
-    </nav>
-
-
-    <!-- 2. JUDUL HALAMAN -->
-    <section class="page-head">
-        <h1>JENIS-JENIS KOPI</h1>
-        <p>Mengenal berbagai jenis biji kopi yang memiliki karakteristik dan cita rasa berbeda.</p>
-    </section>
-
-
-    <!-- 3. DAFTAR JENIS BIJI KOPI -->
-    <section class="section">
-
-        <h2 class="center">Macam-Macam Biji Kopi</h2>
-
-        <div class="cards">
-
-            <!-- KARTU KOPI ARABIKA -->
-            <div class="card">
-                <img src="gambar/gambar 1.jpeg" alt="Biji Kopi Arabika">
-
+<section class="section">
+    <h2 class="center">Macam-Macam Biji Kopi</h2>
+    <p class="sub-judul">Empat jenis biji kopi utama yang dikenal di seluruh dunia.</p>
+    <div class="cards">
+        <article class="card">
+            <a class="foto" href="https://news.google.com/search?q=kopi%20arabika&hl=id&gl=ID" target="_blank" rel="noopener"><img src="gambar/gambar 1.jpeg" alt="Arabika" loading="lazy"></a>
+            <div class="isi">
                 <h3>Arabika</h3>
-
-                <p>
-                    Rasa lembut, aroma harum, keasaman khas.
-                    Tumbuh di dataran tinggi.
-                </p>
+                <p>Rasa lembut, aroma harum, keasaman khas. Tumbuh di dataran tinggi.</p>
+                <a class="sumber" href="https://news.google.com/search?q=kopi%20arabika&hl=id&gl=ID" target="_blank" rel="noopener">📰 Sumber: Google Berita</a>
             </div>
-
-
-            <!-- KARTU KOPI ROBUSTA -->
-            <div class="card">
-                <img src="gambar/gambar 2.jpeg" alt="Biji Kopi Robusta">
-
+        </article>
+        <article class="card">
+            <a class="foto" href="https://news.google.com/search?q=kopi%20robusta&hl=id&gl=ID" target="_blank" rel="noopener"><img src="gambar/gambar 2.jpeg" alt="Robusta" loading="lazy"></a>
+            <div class="isi">
                 <h3>Robusta</h3>
-
-                <p>
-                    Rasa pahit kuat dengan kafein tinggi.
-                    Tahan hama, cocok di dataran rendah.
-                </p>
+                <p>Rasa pahit kuat dengan kafein tinggi. Tahan hama, cocok di dataran rendah.</p>
+                <a class="sumber" href="https://news.google.com/search?q=kopi%20robusta&hl=id&gl=ID" target="_blank" rel="noopener">📰 Sumber: Google Berita</a>
             </div>
-
-
-            <!-- KARTU KOPI LIBERIKA -->
-            <div class="card">
-                <img src="gambar/gambar 3.png" alt="Biji Kopi Liberika">
-
+        </article>
+        <article class="card">
+            <a class="foto" href="https://news.google.com/search?q=kopi%20liberika&hl=id&gl=ID" target="_blank" rel="noopener"><img src="gambar/gambar 3.png" alt="Liberika" loading="lazy"></a>
+            <div class="isi">
                 <h3>Liberika</h3>
-
-                <p>
-                    Biji besar dengan aroma unik,
-                    memiliki cita rasa khas seperti buah.
-                </p>
+                <p>Biji besar dengan aroma unik, mirip buah nangka dengan sentuhan floral.</p>
+                <a class="sumber" href="https://news.google.com/search?q=kopi%20liberika&hl=id&gl=ID" target="_blank" rel="noopener">📰 Sumber: Google Berita</a>
             </div>
-
-
-            <!-- KARTU KOPI EKSELSA -->
-            <div class="card">
-                <img src="gambar/gambar 4.jpeg" alt="Biji Kopi Ekselsa">
-
+        </article>
+        <article class="card">
+            <a class="foto" href="https://news.google.com/search?q=kopi%20excelsa&hl=id&gl=ID" target="_blank" rel="noopener"><img src="gambar/gambar 4.jpeg" alt="Ekselsa" loading="lazy"></a>
+            <div class="isi">
                 <h3>Ekselsa</h3>
-
-                <p>
-                    Kerabat Liberika dengan rasa fruity
-                    dan sedikit asam, tahan kondisi lingkungan tertentu.
-                </p>
+                <p>Kerabat Liberika dengan rasa fruity dan sedikit asam, tahan kondisi kering.</p>
+                <a class="sumber" href="https://news.google.com/search?q=kopi%20excelsa&hl=id&gl=ID" target="_blank" rel="noopener">📰 Sumber: Google Berita</a>
             </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- 4. TOMBOL KEMBALI KE BERANDA -->
-    <div class="cta">
-        <a href="index.html" class="btn">KEMBALI KE BERANDA</a>
+        </article>
     </div>
+    <p class="cta"><a href="asal-kopi.html" class="btn">Lihat Asal Kopi</a></p>
+</section>
 
+<!-- FOOTER -->
+<footer>
+    <div class="footer-isi">
+        <div>
+            <a href="index.html" class="logo">KOPEDIA</a>
+            <p>Kenali dunia kopi lebih dekat: dari jenis, asal daerah, hingga proses sampai ke cangkir.</p>
+        </div>
+        <ul class="footer-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jenis-kopi.html">Jenis Kopi</a></li>
+            <li><a href="asal-kopi.html">Asal Kopi</a></li>
+            <li><a href="proses-kopi.html">Proses Kopi</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </div>
+    <div class="footer-hak">&copy; 2026 KOPEDIA - Kenali Dunia Kopi Lebih Dekat</div>
+</footer>
 
-    <!-- 5. FOOTER -->
-    <footer>
-        <p>&copy; 2026 KOPEDIA - Coffee Knowledge & Encyclopedia</p>
-        <p>Mengenal kopi lebih dekat dari biji hingga menjadi secangkir kopi.</p>
-    </footer>
+<!-- TOMBOL MUSIK -->
+<button id="musicBtn" class="music-btn">🔇 Musik: OFF</button>
+<audio id="bgm" src="mp3/mp3 1.mp3" loop preload="none"></audio>
 
+<!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
 </body>
 </html>

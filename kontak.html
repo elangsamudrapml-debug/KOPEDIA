@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="KOPEDIA - mengenal jenis, asal, dan proses pengolahan kopi Indonesia.">
+    <title>Kontak & Saran - KOPEDIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="gambar/gambar 6.avif" alt="Logo KOPEDIA">
+        KOPEDIA
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <ul class="menu" id="menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jenis-kopi.html">Jenis Kopi</a></li>
+            <li><a href="asal-kopi.html">Asal Kopi</a></li>
+            <li><a href="proses-kopi.html">Proses Kopi</a></li>
+            <li><a href="kontak.html" class="active" aria-current="page">Kontak</a></li>
+    </ul>
+</nav>
+
+<header class="page-head head-kontak">
+    <span class="eyebrow">Hubungi Kami</span>
+    <h1>Kontak &amp; Saran</h1>
+    <p>Punya pertanyaan seputar kopi atau masukan untuk KOPEDIA? Isi formulir di bawah ini.</p>
+</header>
+
+<section class="section">
+    <div class="kontak">
+        <div class="info-kontak">
+            <h2>Mari Ngobrol Kopi</h2>
+            <p>Kami senang mendengar cerita, pertanyaan, dan saran dari kamu. Pesan akan dibaca oleh tim KOPEDIA.</p>
+            <ul class="info-list">
+                <li><span class="ikon">✉️</span><div><small>Email</small><b>halo@kopedia.id</b></div></li>
+                <li><span class="ikon">📍</span><div><small>Lokasi</small><b>Indonesia</b></div></li>
+                <li><span class="ikon">🕘</span><div><small>Jam balasan</small><b>Senin - Jumat, 09.00 - 17.00</b></div></li>
+            </ul>
+        </div>
+
+        <div class="form-card">
+            <h3>Kirim Pesan</h3>
+            <p>Kolom bertanda <span style="color:var(--error)">*</span> wajib diisi.</p>
+
+            <form id="formKontak" novalidate>
+                <div class="baris">
+                    <div class="field">
+                        <label for="nama">Nama lengkap <span class="wajib">*</span></label>
+                        <input type="text" id="nama" name="nama" placeholder="Nama kamu" autocomplete="name" required>
+                        <div class="pesan-error">Nama minimal 3 huruf.</div>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email <span class="wajib">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email" required>
+                        <div class="pesan-error">Masukkan alamat email yang valid.</div>
+                    </div>
+                </div>
+
+                <div class="baris">
+                    <div class="field">
+                        <label for="telp">No. HP <small style="font-weight:400">(opsional)</small></label>
+                        <input type="tel" id="telp" name="telp" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="numeric">
+                        <div class="pesan-error">No. HP hanya angka, 9 - 14 digit.</div>
+                    </div>
+                    <div class="field">
+                        <label for="topik">Topik <span class="wajib">*</span></label>
+                        <select id="topik" name="topik" required>
+                            <option value="">Pilih topik...</option>
+                            <option>Pertanyaan tentang kopi</option>
+                            <option>Saran untuk website</option>
+                            <option>Kerja sama</option>
+                            <option>Lainnya</option>
+                        </select>
+                        <div class="pesan-error">Pilih salah satu topik.</div>
+                    </div>
+                </div>
+
+                <fieldset class="field">
+                    <legend>Jenis kopi favorit</legend>
+                    <div class="pilihan">
+                        <label><input type="radio" name="kopi" value="Arabika" checked><span>Arabika</span></label>
+                        <label><input type="radio" name="kopi" value="Robusta"><span>Robusta</span></label>
+                        <label><input type="radio" name="kopi" value="Liberika"><span>Liberika</span></label>
+                        <label><input type="radio" name="kopi" value="Ekselsa"><span>Ekselsa</span></label>
+                        <label><input type="radio" name="kopi" value="Belum tahu"><span>Belum tahu</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="field">
+                    <label for="pesan">Pesan <span class="wajib">*</span></label>
+                    <textarea id="pesan" name="pesan" maxlength="500" placeholder="Tulis pesan kamu di sini..." required></textarea>
+                    <div class="hitung"><span id="hitung">0</span>/500</div>
+                    <div class="pesan-error">Pesan minimal 10 karakter.</div>
+                </div>
+
+                <div class="field">
+                    <label class="setuju" for="setuju"><input type="checkbox" id="setuju" name="setuju" required> Saya setuju data ini digunakan untuk membalas pesan saya.</label>
+                    <div class="pesan-error">Centang persetujuan untuk melanjutkan.</div>
+                </div>
+
+                <button type="submit" class="btn" id="btnKirim">Kirim Pesan</button>
+                <div class="notif" id="notif" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-isi">
+        <div>
+            <a href="index.html" class="logo">KOPEDIA</a>
+            <p>Kenali dunia kopi lebih dekat: dari jenis, asal daerah, hingga proses sampai ke cangkir.</p>
+        </div>
+        <ul class="footer-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jenis-kopi.html">Jenis Kopi</a></li>
+            <li><a href="asal-kopi.html">Asal Kopi</a></li>
+            <li><a href="proses-kopi.html">Proses Kopi</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </div>
+    <div class="footer-hak">&copy; 2026 KOPEDIA - Kenali Dunia Kopi Lebih Dekat</div>
+</footer>
+
+<!-- TOMBOL MUSIK -->
+<button id="musicBtn" class="music-btn">🔇 Musik: OFF</button>
+<audio id="bgm" src="mp3/mp3 1.mp3" loop preload="none"></audio>
+
+<!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
+</body>
+</html>
