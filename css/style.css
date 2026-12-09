@@ -297,3 +297,20 @@ footer { background: var(--hijau-tua); color: rgba(255,255,255,.85); padding: 44
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* 15. PETA SITUS */
+.tree, .tree ul { list-style: none; }
+.tree { max-width: 900px; margin: 0 auto; }
+.tree ul { margin-left: 22px; padding-left: 26px; border-left: 2px solid var(--garis); }
+.tree li { position: relative; margin: 10px 0; }
+.tree ul li::before { content: ""; position: absolute; left: -26px; top: 22px; width: 22px; border-top: 2px solid var(--garis); }
+.tree .nd { display: inline-flex; flex-direction: column; background: var(--putih); padding: 10px 18px; border-radius: 12px; box-shadow: var(--bayang); transition: .25s; }
+.tree .nd:hover { transform: translateX(4px); box-shadow: var(--bayang-hover); }
+.tree .nd b { color: var(--hijau); font-weight: 600; }
+.tree .nd small { color: #8a7560; font-size: .75rem; }
+.tree .akar > .nd { background: var(--hijau); }
+.tree .akar > .nd b, .tree .akar > .nd small { color: #fff; }
+.tree ul ul .nd { padding: 6px 14px; box-shadow: none; border: 1px solid var(--garis); }
+.tree ul ul .nd b { font-weight: 500; font-size: .9rem; color: var(--coklat); }
+.tree ul ul li::before { top: 18px; }
+@media (max-width: 760px) { .tree ul { margin-left: 8px; padding-left: 16px; } .tree ul li::before { left: -16px; width: 14px; } }
