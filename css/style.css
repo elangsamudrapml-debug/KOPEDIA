@@ -354,3 +354,4 @@ footer { background: var(--hutan-gelap); color: rgba(255,255,255,.82); padding: 
 }
 /* menu 6 item: rapatkan sedikit di layar sedang */
 @media (max-width: 1000px) and (min-width: 761px) { .menu a { padding: 0 10px; font-size: .9rem; } .menu a::after { left: 10px; right: 10px; } }
+.notif.gagal { background: #fbe9e7; color: #8c2620; border-left-color: var(--ceri); }

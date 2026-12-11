@@ -35,6 +35,25 @@ if (toggle && menu) {
 }
 
 /* ===== FORM KONTAK ===== */
+// NOMOR WHATSAPP TUJUAN
+// Pakai kode negara tanpa "+" dan tanpa angka 0 di depan.
+// Contoh: 0812-3456-7890  ->  "6281234567890"
+const WA_NUMBER = "6281385778030";
+
+function buatTeks(d) {
+  return [
+    "Halo KOPEDIA, saya ingin mengirim pesan.",
+    "",
+    "Nama: " + d.nama,
+    "Email: " + d.email,
+    d.telp ? "No. HP: " + d.telp : null,
+    "Topik: " + d.topik,
+    "Kopi favorit: " + d.kopi,
+    "",
+    d.pesan
+  ].filter(x => x !== null).join("\n");
+}
+
 const form = document.getElementById("formKontak");
 if (form) {
   const notif = document.getElementById("notif");
@@ -89,23 +108,20 @@ if (form) {
       waktu: new Date().toISOString()
     };
 
-    // Situs ini statis (tanpa server), jadi pesan disimpan di browser.
-    // Untuk mengirim ke email/server sungguhan, ganti bagian ini dengan fetch().
-    try {
-      const daftar = JSON.parse(localStorage.getItem("kopedia_pesan") || "[]");
-      daftar.push(data);
-      localStorage.setItem("kopedia_pesan", JSON.stringify(daftar));
-    } catch (err) { /* localStorage tidak tersedia: abaikan */ }
-
-    const tombol = document.getElementById("btnKirim");
-    tombol.disabled = true; tombol.textContent = "Mengirim...";
-    setTimeout(() => {
-      notif.textContent = "Terima kasih, " + data.nama.split(" ")[0] + "! Pesanmu sudah kami terima.";
-      notif.classList.add("tampil");
+    // Buka WhatsApp dengan pesan yang sudah terisi
+    const url = "https://wa.me/" + 6281385778030 + "?text=" + encodeURIComponent(buatTeks(data));
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    notif.classList.remove("gagal");
+    if (tab) {
+      notif.textContent = "Terima kasih, " + data.nama.split(" ")[0] + "! WhatsApp sudah terbuka. Tekan Kirim di sana untuk menyelesaikan.";
       form.reset();
       hitung.textContent = "0";
-      tombol.disabled = false; tombol.textContent = "Kirim Pesan";
-      notif.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }, 600);
+    } else {
+      notif.innerHTML = 'Browser memblokir jendela baru. <a href="' + url + '" target="_blank" rel="noopener" style="text-decoration:underline">Klik di sini untuk membuka WhatsApp</a>.';
+      notif.classList.add("gagal");
+    }
+    notif.classList.add("tampil");
+    notif.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 }
